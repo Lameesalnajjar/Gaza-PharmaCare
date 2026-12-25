@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Add New Medication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="add-medication.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item active">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            <div class="content-body">
+
+                <!-- Top Back Link -->
+                <div class="top-nav-bar">
+                    <a href="manage-medications.html" class="back-link">
+                        <span class="back-arrow">&larr;</span> Manage medications
+                    </a>
+                </div>
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h2>Add New Medication</h2>
+                </div>
+
+                <!-- Form -->
+                <form id="addMedicationForm">
+                    <section class="form-card">
+                        <h3 class="card-section-title">Medication data</h3>
+
+                        <div class="med-data-box">
+                            <!-- Row 1: 3 columns -->
+                            <div class="form-grid-3">
+                                <div class="form-field">
+                                    <label for="scientificName">Scientific name</label>
+                                    <input type="text" id="scientificName" placeholder="e.g. Amoxicillin" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="tradeName">Trade name</label>
+                                    <input type="text" id="tradeName" placeholder="">
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="nameArabic">Name in Arabic</label>
+                                    <input type="text" id="nameArabic" placeholder="">
+                                </div>
+                            </div>
+
+                            <!-- Row 2: 3 columns -->
+                            <div class="form-grid-3">
+                                <div class="form-field">
+                                    <label for="pharmaceuticalForm">Pharmaceutical form</label>
+                                    <input type="text" id="pharmaceuticalForm" placeholder="Tablets" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="strength">Strength</label>
+                                    <input type="text" id="strength" placeholder="e.g. 500 mg" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="dispensingUnit">Dispensing unit</label>
+                                    <input type="text" id="dispensingUnit" placeholder="Tablet" required>
+                                </div>
+                            </div>
+
+                            <!-- Row 3: 2 columns -->
+                            <div class="form-grid-2">
+                                <div class="form-field">
+                                    <label for="category">Category</label>
+                                    <input type="text" id="category" placeholder="Antibiotics" required>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="status">Status</label>
+                                    <input type="text" id="status" class="status-default" placeholder="Available for dispensing" value="Available for dispensing">
+                                </div>
+                            </div>
+
+                            <!-- Row 4: Notes -->
+                            <div class="form-field">
+                                <label for="notes">Notes (optional)</label>
+                                <textarea id="notes" rows="3" placeholder=""></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div id="formFeedback" class="feedback-msg" hidden></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn" id="saveMedBtn">Save medication</button>
+                        <a href="manage-medications.html" class="secondary-btn">Cancel</a>
+                    </div>
+                </form>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="add-medication.js"></script>
+</body>
+</html>

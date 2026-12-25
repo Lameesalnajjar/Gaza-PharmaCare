@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Administration & Permissions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-permissions.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item active">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            <div class="content-body">
+
+                <!-- Header Row -->
+                <div class="header-action-row">
+                    <div>
+                        <h2>Administration & Permissions</h2>
+                        <p class="header-subtitle">Manage users, medications, health facilities and patients.</p>
+                    </div>
+                    <button type="button" class="add-user-btn" id="addUserBtn">+ Add user</button>
+                </div>
+
+                <!-- Section Tabs -->
+                <div class="section-tabs" role="tablist">
+                    <button type="button" class="sec-tab active" data-tab="users">Users</button>
+                    <button type="button" class="sec-tab" data-tab="facilities">Health facilities</button>
+                    <button type="button" class="sec-tab" data-tab="medications">Medications</button>
+                    <button type="button" class="sec-tab" data-tab="patients">Patients</button>
+                </div>
+
+                <!-- Add User Inline Form (Hidden until clicking + Add user) -->
+                <section class="add-user-panel" id="addUserPanel" hidden>
+                    <form id="addUserForm" class="add-user-grid">
+                        <div class="panel-field">
+                            <label for="newUserName">Name</label>
+                            <input type="text" id="newUserName" placeholder="e.g., Pharmacist (B)" required>
+                        </div>
+                        <div class="panel-field">
+                            <label for="newUserFacility">Facility</label>
+                            <input type="text" id="newUserFacility" placeholder="e.g., Health Center (B)" required>
+                        </div>
+                        <div class="panel-field">
+                            <label for="newUserRole">Role</label>
+                            <select id="newUserRole">
+                                <option value="Dispense & view records">Dispense & view records</option>
+                                <option value="View records only">View records only</option>
+                                <option value="Full administration">Full administration</option>
+                            </select>
+                        </div>
+                        <div class="panel-actions">
+                            <button type="submit" class="save-user-btn">Save</button>
+                            <button type="button" class="cancel-user-btn" id="cancelUserBtn">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Users Table Card -->
+                <section class="table-card" id="usersSection">
+                    <table class="data-table users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Facility</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                    <p class="demo-note">Demo data</p>
+                </section>
+
+                <!-- Scope Info Card (Shown when switching tabs) -->
+                <section class="table-card" id="otherTabSection" hidden>
+                    <h3 id="otherTabTitle">Section scope</h3>
+                    <p class="tab-scope-desc" id="otherTabDesc"></p>
+                    <a href="manage-health-centers.html" class="scope-link" id="otherTabLink">Open section</a>
+                </section>
+
+                <!-- Permissions Matrix Card -->
+                <section class="table-card matrix-card">
+                    <h3>Permissions matrix</h3>
+
+                    <table class="data-table matrix-table">
+                        <thead>
+                            <tr>
+                                <th>Function</th>
+                                <th>System admin</th>
+                                <th>Dispense & view records</th>
+                                <th>View records only</th>
+                                <th>Patient</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixTableBody"></tbody>
+                    </table>
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="admin-permissions.js"></script>
+</body>
+</html>

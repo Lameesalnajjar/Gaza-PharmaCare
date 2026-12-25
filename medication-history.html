@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Medication History</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="medication-history.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item active">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            
+            <div class="content-body">
+                
+                <!-- 1. Top Back Link -->
+                <div class="top-nav-bar">
+                    <a href="patient-profile.html" class="back-link">
+                        <span class="back-arrow">&lt;</span> Patient file: Mohammed Ahmed Al-Agha
+                    </a>
+                </div>
+
+                <!-- 2. Header Row: Title & + Dispense medication Button -->
+                <div class="header-action-row">
+                    <h2>Medication History</h2>
+                    <button class="dispense-btn" id="dispenseMedBtn">+ Dispense medication</button>
+                </div>
+
+                <!-- 3. Filters Card with Apply Button -->
+                <section class="filters-card">
+    <form id="historyFilterForm">
+        
+        <!--الحقول الأربعة  -->
+        <div class="filters-grid">
+            <div class="filter-field">
+                <label for="fromDate">From date</label>
+                <input type="text" id="fromDate" placeholder="2026-07-01">
+            </div>
+
+            <div class="filter-field">
+                <label for="toDate">To date</label>
+                <input type="text" id="toDate" placeholder="2026-10-20">
+            </div>
+
+            <div class="filter-field">
+                <label for="medicationFilter">Medication</label>
+                <input type="text" id="medicationFilter" placeholder="All medications">
+            </div>
+
+            <div class="filter-field">
+                <label for="facilityFilter">Facility</label>
+                <input type="text" id="facilityFilter" placeholder="All facilities">
+            </div>
+        </div>
+
+        <!-- Apply Button -->
+        <div class="filter-actions">
+            <button type="submit" class="apply-btn" id="applyFilterBtn">Apply</button>
+        </div>
+
+    </form>
+</section>
+
+                <!-- 4. Medication Summary Cards Grid (3 Separate Cards) -->
+                <section class="summary-stats-grid">
+                    <div class="summary-stat-card">
+                        <span class="stat-label">Amoxicillin 500 mg</span>
+                        <span class="stat-value">42 capsules</span>
+                    </div>
+
+                    <div class="summary-stat-card">
+                        <span class="stat-label">Amlodipine 5 mg</span>
+                        <span class="stat-value">30 tablets</span>
+                    </div>
+
+                    <div class="summary-stat-card">
+                        <span class="stat-label">Paracetamol 500 mg</span>
+                        <span class="stat-value">20 tablets</span>
+                    </div>
+                </section>
+
+                <!-- 5. Operations Table Card -->
+                <section class="operations-card">
+                    <div class="card-header-flex">
+                        <h3>Received medications (4 operations)</h3>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Medication</th>
+                                <th>Qty</th>
+                                <th>Dispensing facility</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2026-10-20</td>
+                                <td class="med-name">Amoxicillin 500 mg</td>
+                                <td>21 capsules</td>
+                                <td>Health Center (B)</td>
+                                <td><span class="badge badge-warning">Possible duplicate</span></td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td>2026-10-20</td>
+                                <td class="med-name">Amoxicillin 500 mg</td>
+                                <td>21 capsules</td>
+                                <td>Govt. Hospital (A)</td>
+                                <td><span class="badge badge-success">Received</span></td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td>2026-10-20</td>
+                                <td class="med-name">Amlodipine 5 mg</td>
+                                <td>30 tablets</td>
+                                <td>Clinic (C)</td>
+                                <td><span class="badge badge-success">Received</span></td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td>2026-09-02</td>
+                                <td class="med-name">Paracetamol 500 mg</td>
+                                <td>20 tablets</td>
+                                <td>Health Center (B)</td>
+                                <td><span class="badge badge-success">Received</span></td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p class="demo-note"> Demo data</p>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="medication-history.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Patient Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="patient-search.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+        <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item active">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="medication-history.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <main class="main-wrapper">
+            
+            <div class="content-body">
+                <div class="search-header">
+    <h2>Patient Search</h2>
+    <p class="search-subtitle">Search by ID number to access the patient's file and medication history.</p>
+</div>
+                
+                <!-- Search Filter Section -->
+                <section class="search-card">
+                    <form id="patientSearchForm">
+                        <div class="filters-grid">
+                            <div class="input-group">
+                                <label for="idNumber">ID number</label>
+                                <input type="text" id="idNumber" placeholder="">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="patientName">Patient name</label>
+                                <input type="text" id="patientName" placeholder="">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="mobileNumber">Mobile number</label>
+                                <input type="text" id="mobileNumber" placeholder="">
+                            </div>
+
+                            <div class="input-group">
+                                <label for="governorate">Governorate</label>
+                                <input type="text" id="governorate" placeholder="">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="search-btn" id="searchBtn">Search</button>
+
+                    </form>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-card">
+                    <h3>Results (3)</h3>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>ID number</th>
+                                <th>Date of birth</th>
+                                <th>Governorate</th>
+                                <th>Last dispensing</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="patient-name-td">Mohammed Al-Agha</td>
+                                <td>903652190</td>
+                                <td>1984-03-12</td>
+                                <td>Khan Younis</td>
+                                <td>2026-10-20</td>
+                                <td><a href="#" class="open-file-link">Open file</a></td>
+                            </tr>
+                            <tr>
+                                <td class="patient-name-td">Ahmed Mahmoud</td>
+                                <td>408882301</td>
+                                <td>1991-07-01</td>
+                                <td>Gaza</td>
+                                <td>2026-08-11</td>
+                                <td><a href="#" class="open-file-link">Open file</a></td>
+                            </tr>
+                            <tr>
+                                <td class="patient-name-td">Weesam Mohammed</td>
+                                <td>423860214</td>
+                                <td>1976-11-23</td>
+                                <td>Rafah</td>
+                                <td>2026-10-02</td>
+                                <td><a href="#" class="open-file-link">Open file</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                     <p class="demo-note"> Demo data</p>
+                </section>
+
+                <!-- Register New Patient Notice -->
+               <div class="register-card">
+    <div class="register-text">
+       <strong> Can't find the patient?</strong> You can register them as a new patient in the system.
+    </div>
+    <button class="register-btn" id="registerPatientBtn">+ Register new patient</button>
+</div>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="patient-search.js"></script>
+</body>
+</html>

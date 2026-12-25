@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Left Section -->
+        <div class="left-section">
+            <div class="logo-title">
+                Unified Medication Registry
+            </div>
+            
+            <div class="content-box">
+                <h1>An electronic system for tracking the dispensing and receipt of medications for patients in the Gaza Strip</h1>
+                
+                <p class="description">
+                    One central registry for all dispensing operations from clinics, hospitals and health centers, to reduce duplicate dispensing of the same treatment and organize medication distribution.
+                </p>
+            </div>
+
+            <div class="footer-note">
+                Patient data is protected and accessible only to authorized users.
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right-section">
+            <div class="login-card">
+                <h2>Sign In</h2>
+                <p class="subtitle">Enter your credentials to access the system</p>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="idNumber">ID number</label>
+                        <input type="text" id="idNumber" placeholder="Enter ID number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Year of birth" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Sign in as health facility</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

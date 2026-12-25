@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #e5e7e6;
+    color: #111827;
+    min-height: 100vh;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #0d4f48;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    min-height: 100vh;
+}
+
+.sidebar-brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 28px;
+    padding-left: 8px;
+    line-height: 1.35;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: background-color 0.15s, color 0.15s;
+    display: block;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background-color: #ffffff !important;
+    color: #0d4f48 !important;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
+.logout-link {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.logout-link:hover {
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: #ff7979 !important;
+}
+
+/* Main Content */
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-body {
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.top-nav-bar {
+    display: flex;
+    align-items: center;
+}
+
+.back-link {
+    color: #0d4f48;
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: underline;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.back-link:hover {
+    color: #083d37;
+}
+
+.back-arrow {
+    font-weight: 700;
+}
+
+.header-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+}
+
+.header-action-row h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.dispense-btn {
+    background-color: #0d4f48;
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    white-space: nowrap;
+}
+
+.dispense-btn:hover {
+    background-color: #083d37;
+}
+
+/* Filters Card Section */
+.filters-card {
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.filter-field input {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    background-color: #ffffff;
+    color: #6b6f75;
+    height: 38px;
+}
+
+.filter-field input:focus {
+    border-color: #0d4f48;
+}
+
+.filter-actions {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.apply-btn {
+    background-color: #0d4f48;
+    color: #ffffff;
+    padding: 9px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    height: 38px;
+    transition: background-color 0.15s;
+    white-space: nowrap;
+}
+
+.apply-btn:hover {
+    background-color: #083d37;
+}
+
+/* Summary Stats Grid (3 Separate Cards with Gray Border) */
+.summary-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.summary-stat-card {
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 95px;
+}
+
+.summary-stat-card .stat-label {
+    font-size: 13.5px;
+    color: #111827;
+    font-weight: 600;
+}
+
+.summary-stat-card .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 8px;
+}
+
+/* Operations Table Card */
+.operations-card {
+    background-color: #ffffff;
+    padding: 24px 28px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.card-header-flex h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 18px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 12px 10px;
+    color: #6b7280;
+    font-weight: 600;
+ border-bottom: 1.5px solid #6b7280;
+    
+}
+
+.data-table td {
+    padding: 14px 10px;
+    border-bottom: 1.5px solid #6b7280;
+    color: #111827;
+    font-weight: 500;
+}
+
+.med-name {
+    font-weight: 600;
+     color: #111827;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.badge-warning {
+    background-color: #d89d8a;
+    color: #111827;
+    border: 1px solid #fecaca;
+}
+
+.badge-success {
+    background-color: #7db88e;
+    color: #111827;
+    border: 1px solid #729886;
+}
+
+.details-link {
+    color: #0d4f48;
+    font-weight: 600;
+    text-decoration: underline;
+    font-size: 13px;
+}
+
+.details-link:hover {
+    color: #083d37;
+}
+
+.demo-note {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 14px;
+    font-style: normal;
+}
+
+@media (max-width: 900px) {
+    .filters-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .summary-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

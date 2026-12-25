@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Record Dispensing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="record-dispensing.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item active">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            
+            <div class="content-body">
+                
+                <!-- Page Header (Outside White Cards) -->
+                <div class="page-header">
+                    <h2>Record a Dispensing Operation</h2>
+                    <p class="header-subtitle">The operation is recorded under your facility and today's date automatically.</p>
+                </div>
+
+                <form id="dispensingForm">
+                    
+                    <!-- Section 1: Patient Card -->
+                    <section class="form-card">
+                        <h3 class="card-title">1. Patient</h3>
+                        
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label for="idNumber">ID number</label>
+                                <input type="text" id="idNumber" placeholder="903652190">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="patientName">Patient name</label>
+                                <input type="text" id="patientName" placeholder="Mohammed Ahmed Al-Agha">
+                            </div>
+                        </div>
+
+                        <!-- Duplicate Dispensing Alert Banner -->
+                        <div class="alert-banner">
+                            <p>Alert: this patient received Amoxicillin 500 mg 3 days ago from Govt. Hospital (A).</p>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Dispensing Details Card -->
+                    <section class="form-card">
+                        <h3 class="card-title">2. Dispensing details</h3>
+                        
+                        <!-- Row 1: Medication, Quantity, Unit -->
+                        <div class="form-grid-3">
+                            <div class="form-field">
+                                <label for="medication">Medication</label>
+                                <input type="text" id="medication" placeholder="Amoxicillin 500 mg">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="quantity">Quantity dispensed</label>
+                                <input type="text" id="quantity" placeholder="21">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="unit">Unit</label>
+                                <input type="text" id="unit" placeholder="Capsule" >
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Facility & Date -->
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label for="facility">Dispensing facility</label>
+                                <input type="text" id="facility" placeholder="Health Center (B)">
+                            </div>
+                             
+                            <div class="form-field">
+                                <label for="dateReceived">Date received</label>
+                                <input type="text" id="dateReceived" placeholder="2026-10-20">
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Notes -->
+                        <div class="form-grid-1">
+                            <div class="form-field">
+                                <label for="notes">Notes (optional)</label>
+                                <textarea id="notes" rows="3" placeholder=""></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Form Action Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">Save dispensing</button>
+                        <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="record-dispensing.js"></script>
+</body>
+</html>

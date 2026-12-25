@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Manage Health Centers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="manage-health-centers.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item active">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            <div class="content-body">
+
+                <!-- Header Row -->
+                <div class="page-header">
+                    <h2>Manage Health Centers</h2>
+                    <p class="header-subtitle">Hospitals, health centers and clinics participating in the system, with a weekly patient limit per facility.</p>
+                </div>
+
+                <!-- Limit Alert Banner -->
+                    <div class="limit-alert-banner">
+                        <strong>Clinic (C)</strong> has reached its weekly limit (60 of 60 patients). No new patients can be registered there until next week.<br>
+                        One more facility is near its limit: <strong>Govt. Hospital (A)</strong>.
+                    </div>
+
+                <!-- Two-Column Layout: Left Table + Right Add Form -->
+                <div class="centers-grid">
+
+                    <!-- Left: Registered Facilities Table Card -->
+                    <section class="facilities-card">
+                        <h3 id="facilitiesTitle">Registered facilities (4)</h3>
+                        <p class="sub-meta">Current week: Oct 17 - 23, 2026 &middot; Demo data</p>
+
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Facility</th>
+                                        <th>Type</th>
+                                        <th>Governorate</th>
+                                        <th>Patients / limit</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="facilitiesTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <p class="reset-note">
+                            The count resets automatically at the start of each week (Saturday). A patient is counted once per week per facility regardless of visits.
+                        </p>
+                    </section>
+
+                    <!-- Right: Add a Facility Form Card -->
+                    <section class="add-facility-card">
+                        <h3>Add a facility</h3>
+
+                        <form id="addFacilityForm">
+                            <div class="form-field">
+                                <label for="facilityName">Facility name</label>
+                                <input type="text" id="facilityName" placeholder="" required>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-field">
+                                    <label for="facilityType">Type</label>
+                                    <input type="text" id="facilityType" class="figma-hint" value="Hospital" placeholder="Hospital" list="facilityTypeList">
+                                    <datalist id="facilityTypeList">
+                                        <option value="Hospital">
+                                        <option value="Health center">
+                                        <option value="Clinic">
+                                    </datalist>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="facilityGov">Governorate</label>
+                                    <input type="text" id="facilityGov" class="figma-hint" value="North Gaza" placeholder="North Gaza" list="facilityGovList">
+                                    <datalist id="facilityGovList">
+                                        <option value="North Gaza">
+                                        <option value="Gaza">
+                                        <option value="Middle Area">
+                                        <option value="Khan Younis">
+                                        <option value="Rafah">
+                                    </datalist>
+                                </div>
+                            </div>
+
+                                <div class="form-field">
+                                    <label for="weeklyLimit">Weekly patient limit</label>
+                                    <input type="text" id="weeklyLimit" class="figma-hint" value="100" placeholder="100" inputmode="numeric" dir="ltr" required>
+                                </div>
+
+                            <div class="form-field">
+                                <label for="alertThreshold">Alert at</label>
+                                <input type="text" id="alertThreshold" class="figma-hint" value="80%" placeholder="80%" list="alertThresholdList">
+                                <datalist id="alertThresholdList">
+                                    <option value="80%">
+                                    <option value="75%">
+                                    <option value="90%">
+                                </datalist>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="limitAction">When limit is reached</label>
+                                <input type="text" id="limitAction" class="figma-hint" value="Block new patient registration" placeholder="Block new patient registration" list="limitActionList">
+                                <datalist id="limitActionList">
+                                    <option value="Block new patient registration">
+                                    <option value="Show warning only">
+                                </datalist>
+                            </div>
+
+                            <div id="facilityFeedback" class="feedback-msg" hidden></div>
+
+                            <button type="submit" class="save-btn" id="saveFacilityBtn">Save facility</button>
+                        </form>
+                    </section>
+
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="manage-health-centers.js"></script>
+</body>
+</html>

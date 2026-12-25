@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - My Medication Record</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="my-medication-record.css">
+</head>
+<body>
+
+    <!-- Top bar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-title">Unified Medication Registry</div>
+            <a href="index.html" class="signout-link" id="signOutBtn">Sign Out</a>
+        </div>
+    </header>
+
+    <!-- Main page content -->
+    <main class="page-wrapper">
+        <div class="content-container">
+
+            <!-- Header -->
+            <div class="page-heading">
+                <h1>My Medication Record</h1>
+                <p>All the medications you received from clinics, hospitals and health centers.</p>
+            </div>
+
+            <!-- Patient summary -->
+            <section class="summary-card">
+                <div class="summary-item">
+                    <span class="summary-label">Name</span>
+                    <span class="summary-value">Mohammed Ahmed Al-Agha</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">ID number</span>
+                    <span class="summary-value">4XXXXXXXX</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Receipts &middot; last</span>
+                    <span class="summary-value" id="receiptsSummary">4 &middot; 2026-10-20</span>
+                </div>
+            </section>
+
+            <!-- Received medications list -->
+            <section class="records-card">
+                <div class="records-header">
+                    <h2>Received medications</h2>
+                    <button type="button" id="periodFilter" class="period-badge" data-period="3m">Last 3 months</button>
+                </div>
+
+                <div id="medicationsList" class="medications-list"></div>
+
+                <p class="demo-note">Demo data</p>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="my-medication-record.js"></script>
+</body>
+</html>

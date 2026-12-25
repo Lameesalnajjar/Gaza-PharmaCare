@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Manage Medications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item active">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            <div class="content-body">
+
+                <!-- Header Row -->
+                <div class="header-action-row">
+                    <div>
+                        <h2>Manage Medications</h2>
+                        <p class="header-subtitle">List of medications approved for dispensing in the system.</p>
+                    </div>
+                    <button type="button" class="mark-read-btn" id="markAllReadBtn">Mark all as read</button>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-filter="all">All</button>
+                    <button type="button" class="tab-btn" data-filter="duplicate">Duplicate alerts</button>
+                    <button type="button" class="tab-btn" data-filter="dispensing">Dispensing</button>
+                    <button type="button" class="tab-btn" data-filter="system">System</button>
+                </div>
+
+                <!-- Notifications List Card -->
+                <section class="notifications-card">
+                    <div id="notificationsList" class="notifications-list"></div>
+                </section>
+
+                <p class="demo-note">Demo data</p>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="notifications.js"></script>
+</body>
+</html>

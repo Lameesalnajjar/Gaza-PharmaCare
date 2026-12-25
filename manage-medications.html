@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Manage Medications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="manage-medications.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item active">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            <div class="content-body">
+
+                <!-- Header Row -->
+                <div class="header-action-row">
+                    <div>
+                        <h2>Manage Medications</h2>
+                        <p class="header-subtitle">List of medications approved for dispensing in the system.</p>
+                    </div>
+                    <a href="add-medication.html" class="primary-btn">+ Add medication</a>
+                </div>
+
+                <!-- Filters Card -->
+                <section class="filters-card">
+                    <form id="medFilterForm">
+                        <div class="filters-row">
+                            <div class="filters-grid">
+                                <div class="filter-field">
+                                    <label for="searchName">Search by name</label>
+                                    <input type="text" id="searchName" placeholder="Scientific or trade name">
+                                </div>
+
+                                <div class="filter-field">
+                                    <label for="filterCategory">Category</label>
+                                    <input type="text" id="filterCategory" placeholder="All" value="All" list="categoryOptions">
+                                    <datalist id="categoryOptions">
+                                        <option value="All">
+                                        <option value="Antibiotics">
+                                        <option value="Diabetes medications">
+                                        <option value="Blood pressure medications">
+                                        <option value="Pain relievers">
+                                        <option value="Respiratory medications">
+                                    </datalist>
+                                </div>
+
+                                <div class="filter-field">
+                                    <label for="filterStatus">Status</label>
+                                    <input type="text" id="filterStatus" placeholder="All" value="All" list="statusOptions">
+                                    <datalist id="statusOptions">
+                                        <option value="All">
+                                        <option value="Available">
+                                        <option value="Suspended">
+                                    </datalist>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="apply-btn" id="applyMedFilterBtn">Apply</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Medications Table Card -->
+                <section class="table-card">
+                    <h3 id="medsCountTitle">Medications (6)</h3>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Scientific name</th>
+                                <th>Form</th>
+                                <th>Strength</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicationsTableBody"></tbody>
+                    </table>
+
+                    <p class="demo-note">Demo data</p>
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="manage-medications.js"></script>
+</body>
+</html>

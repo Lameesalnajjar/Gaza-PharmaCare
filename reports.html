@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Reports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reports.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item active">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-wrapper">
+            <div class="content-body">
+
+                <!-- Header -->
+                <div class="header-action-row">
+                    <div>
+                        <h2>Reports</h2>
+                        <p class="header-subtitle">Summary of medication dispensing by period and facility.</p>
+                    </div>
+                    <div class="header-btns">
+                        <button type="button" class="outline-btn" id="exportPdfBtn">Export PDF</button>
+                        <button type="button" class="outline-btn" id="exportExcelBtn">Export Excel</button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <section class="filters-card">
+                    <form id="reportFilterForm">
+                        <div class="filters-row">
+                            <div class="filter-field">
+                                <label for="reportType">Report type</label>
+                                <input type="text" id="reportType" value="Dispensing summary" placeholder="Dispensing summary" list="reportTypeList">
+                                <datalist id="reportTypeList">
+                                    <option value="Dispensing summary">
+                                    <option value="Duplicate alerts summary">
+                                    <option value="Facility capacity summary">
+                                </datalist>
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="fromDate">From date</label>
+                                <input type="text" id="fromDate" value="2026-10-01" placeholder="2026-10-01" dir="ltr">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="toDate">To date</label>
+                                <input type="text" id="toDate" value="2026-10-20" placeholder="2026-10-20" dir="ltr">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="facilityFilter">Facility</label>
+                                <input type="text" id="facilityFilter" value="All facilities" placeholder="All facilities" list="facilityFilterList">
+                                <datalist id="facilityFilterList">
+                                    <option value="All facilities">
+                                    <option value="Govt. Hospital (A)">
+                                    <option value="Health Center (B)">
+                                    <option value="Clinic (C)">
+                                    <option value="Health Center (D)">
+                                </datalist>
+                            </div>
+
+                            <div class="filter-btn-wrap">
+                                <button type="submit" class="show-report-btn" id="showReportBtn">Show report</button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- KPI cards -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Total dispensing operations</span>
+                        <span class="kpi-value" id="kpiOps">486</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">Beneficiary patients</span>
+                        <span class="kpi-value" id="kpiPatients">312</span>
+                    </div>
+
+                    <div class="kpi-card">
+                        <span class="kpi-label">Items dispensed</span>
+                        <span class="kpi-value" id="kpiItems">24</span>
+                    </div>
+
+                    <div class="kpi-card kpi-alert">
+                        <span class="kpi-label alert-label">Possible duplicates</span>
+                        <span class="kpi-value alert-value" id="kpiDuplicates">9</span>
+                    </div>
+                </section>
+
+                <!-- Charts -->
+                <section class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Most dispensed medications</h3>
+                        <div id="topMedsBars" class="bars-list"></div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Dispensing by facility</h3>
+                        <div id="facilityBars" class="bars-list"></div>
+                    </div>
+                </section>
+
+                <!-- Table -->
+                <section class="breakdown-card">
+                    <h3>Breakdown by facility</h3>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Facility</th>
+                                <th>Dispensing ops</th>
+                                <th>Patients</th>
+                                <th>Items</th>
+                                <th>Duplicates</th>
+                            </tr>
+                        </thead>
+                        <tbody id="breakdownTableBody"></tbody>
+                    </table>
+                </section>
+
+            </div>
+        </main>
+
+    </div>
+
+    <script src="reports.js"></script>
+</body>
+</html>

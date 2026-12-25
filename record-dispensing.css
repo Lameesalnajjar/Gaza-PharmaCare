@@ -1,0 +1,257 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #e5e7e6;
+    color: #111827;
+    min-height: 100vh;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 250px;
+    background-color: #0d4f48;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    min-height: 100vh;
+}
+
+.sidebar-brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 28px;
+    padding-left: 8px;
+    line-height: 1.35;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: background-color 0.15s, color 0.15s;
+    display: block;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background-color: #ffffff !important;
+    color: #0d4f48 !important;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logout-link {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.logout-link:hover {
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: #ff7979 !important;
+}
+
+/* Main Content Wrapper */
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-body {
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Header Outside Cards */
+.page-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.header-subtitle {
+    font-size: 13.5px;
+    color: #6b7280;
+    font-weight: 400;
+}
+
+/* Form Cards */
+.form-card {
+    background-color: #ffffff;
+    padding: 24px 28px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+.alert-banner {
+    background-color: #fff1ee;     
+    border: 1px solid #fecaca;     
+    border-radius: 8px;            
+    padding: 14px 20px;            
+    margin-top: 12px;
+}
+
+.alert-banner p {
+    color: #991b1b;              
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    margin: 0;
+}
+
+
+
+
+/* Grids for inputs */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.form-grid-1 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.form-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.form-field input[type="text"],
+.form-field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    background-color: #ffffff;
+    color: #7b7d81;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field input[type="text"] {
+    height: 38px;
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/*  عند الصغط على input */
+.form-field input[type="text"]:focus,
+.form-field textarea:focus {
+    border-color: #567774;
+    box-shadow: 0 0 0 1px #559891;
+}
+
+/* Form Action Buttons */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.save-btn {
+    background-color: #0d4f48;
+    color: #ffffff;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    height: 40px;
+}
+
+.save-btn:hover {
+    background-color: #083d37;
+}
+
+.cancel-btn {
+    background-color: #ffffff;
+    color: #0d4f48;
+    border: 1.5px solid #569375;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    height: 40px;
+}
+
+.cancel-btn:hover {
+    background-color: #f9fafb;
+    border-color: #569375;
+}
+
+
+@media (max-width: 900px) {
+    .form-grid-3,
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Previous Dispensing Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="previous-dispensing.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item active">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-wrapper">
+
+            <div class="content-body">
+
+                <!-- رأس الصفحة وزر التصدير -->
+                <div class="header-action-row">
+                    <div>
+                        <h2>Previous Dispensing Operations</h2>
+                        <p class="header-subtitle">All dispensing operations recorded from all health facilities.</p>
+                    </div>
+                    <button type="button" class="export-btn" id="exportExcelBtn">Export to Excel</button>
+                </div>
+
+                <!-- فلاتر البحث -->
+                <section class="filters-card">
+                    <form id="dispensingFilterForm">
+                        <div class="filters-grid">
+                            <div class="filter-field">
+                                <label for="searchInput">ID number or name</label>
+                                <input type="text" id="searchInput" placeholder="Search">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="fromDate">From date</label>
+                                <input type="text" id="fromDate" placeholder="2026-10-01">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="toDate">To date</label>
+                                <input type="text" id="toDate" placeholder="2026-10-20">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="medicationFilter">Medication</label>
+                                <input type="text" id="medicationFilter" placeholder="All medications">
+                            </div>
+
+                            <div class="filter-field">
+                                <label for="facilityFilter">Facility</label>
+                                <input type="text" id="facilityFilter" placeholder="All facilities">
+                            </div>
+                        </div>
+
+                        <div class="filter-actions">
+                            <button type="submit" class="apply-btn">Apply</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- جدول النتائج -->
+                <section class="operations-card">
+                    <h3>Results</h3>
+
+                    <table class="data-table" id="operationsTable">
+                        <thead>
+                            <tr>
+                                <th>Operation no</th>
+                                <th>Date</th>
+                                <th>Patient</th>
+                                <th>Medication</th>
+                                <th>Qty</th>
+                                <th>Facility</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="op-no">DSP-000123</td>
+                                <td>2026-10-20</td>
+                                <td class="patient-name">Mohammed Al-Agha</td>
+                                <td>Amoxicillin 500 mg</td>
+                                <td>21 capsules</td>
+                                <td>Health Center (B)</td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td class="op-no">DSP-000122</td>
+                                <td>2026-10-20</td>
+                                <td class="patient-name">Amna Khaled</td>
+                                <td>Metformin 850 mg</td>
+                                <td>60 tablets</td>
+                                <td>Govt. Hospital (A)</td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td class="op-no">DSP-000121</td>
+                                <td>2026-10-19</td>
+                                <td class="patient-name">Yousef Saeed</td>
+                                <td>Salbutamol inhaler</td>
+                                <td>1 pack</td>
+                                <td>Clinic (C)</td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td class="op-no">DSP-000120</td>
+                                <td>2026-10-19</td>
+                                <td class="patient-name">Layla Mahmoud</td>
+                                <td>Amlodipine 5 mg</td>
+                                <td>30 tablets</td>
+                                <td>Health Center (B)</td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td class="op-no">DSP-000119</td>
+                                <td>2026-10-17</td>
+                                <td class="patient-name">Weesam Ahmed</td>
+                                <td>Amoxicillin 500 mg</td>
+                                <td>21 capsules</td>
+                                <td>Govt. Hospital (A)</td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                            <tr>
+                                <td class="op-no">DSP-000118</td>
+                                <td>2026-10-16</td>
+                                <td class="patient-name">Salma Adel</td>
+                                <td>Paracetamol 500 mg</td>
+                                <td>20 tablets</td>
+                                <td>Clinic (C)</td>
+                                <td><a href="dispensing-details.html" class="details-link">Details</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- الترقيم والملاحظة -->
+                    <div class="pagination-row">
+                        <p class="demo-note">Demo data</p>
+                        <div class="pagination">
+                            <button type="button" class="page-btn active">1</button>
+                            <button type="button" class="page-btn">2</button>
+                            <button type="button" class="page-btn">3</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="previous-dispensing.js"></script>
+</body>
+</html>

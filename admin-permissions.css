@@ -1,0 +1,475 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #e5e7e6;
+    color: #000000;
+    min-height: 100vh;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #0c4f46;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 28px;
+    padding-left: 8px;
+    line-height: 1.35;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: background-color 0.15s, color 0.15s;
+    display: block;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background-color: #ffffff !important;
+    color: #0c4f46 !important;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logout-link {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.logout-link:hover {
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: #ff7979 !important;
+}
+
+/* main content */
+.main-wrapper {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-body {
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* header */
+.header-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.header-action-row h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 6px;
+}
+
+.header-subtitle {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #000000;
+    margin-top: 4px;
+    margin-bottom: 14px;
+}
+
+.add-user-btn {
+    background-color: #0c4f46;
+    color: #ffffff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+}
+
+.add-user-btn:hover {
+    background-color: #083d37;
+}
+
+/* tabs */
+.section-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sec-tab {
+    background-color: #ffffff;
+    color: #0c4f46;
+    border: 1px solid #0c4f46;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.sec-tab:hover {
+    background-color: rgba(12, 79, 70, 0.08);
+    color: #0c4f46;
+}
+
+.sec-tab.active {
+    background-color: #0c4f46;
+    color: #ffffff;
+    border-color: #0c4f46;
+    font-weight: 600;
+}
+
+/* add user form */
+.add-user-panel {
+    background-color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.add-user-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.panel-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-field label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+.panel-field input,
+.panel-field select {
+    height: 32px;
+    padding: 4px 10px;
+    font-size: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    outline: none;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.panel-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.save-user-btn {
+    height: 32px;
+    padding: 0 14px;
+    background-color: #0c4f46;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-user-btn {
+    height: 32px;
+    padding: 0 12px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* cards & tables */
+.table-card {
+    background-color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.table-card h3 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 9px 8px;
+    color: rgba(0, 0, 0, 0.72);
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 11.5px;
+}
+
+.data-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f3f4f6;
+    color: rgba(0, 0, 0, 0.85);
+    vertical-align: middle;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #000000;
+}
+
+.role-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 400;
+    border: none;
+}
+
+.role-dispense {
+    background-color: rgba(4, 148, 123, 0.2);
+    color: rgba(12, 79, 70, 0.85);
+}
+
+.role-view {
+    background-color: #dfe6f9;
+    color: #1e2a5e;
+}
+
+.role-admin {
+    background-color: #e8e0f3;
+    color: #2e1f6b;
+}
+
+.status-active {
+    color: #000000;
+    font-weight: 400;
+    font-size: 12px;
+}
+
+.edit-link {
+    color: #0c4f46;
+    font-weight: 500;
+    text-decoration: underline;
+    font-size: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.edit-link:hover {
+    color: #083d37;
+}
+
+.demo-note {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: rgba(0, 0, 0, 0.65);
+}
+
+/* matrix */
+.matrix-table th:not(:first-child),
+.matrix-table td:not(:first-child) {
+    text-align: center;
+}
+
+.yes-cell {
+    color: #000000;
+    font-weight: 500;
+}
+
+.no-cell {
+    color: rgba(0, 0, 0, 0.65);
+}
+
+/* tab scope */
+.tab-scope-desc {
+    font-size: 12px;
+    color: rgba(0, 0, 0, 0.8);
+    margin-bottom: 10px;
+}
+
+.scope-link {
+    color: #0c4f46;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* responsive */
+@media (max-width: 1024px) {
+    .content-body {
+        padding: 20px;
+    }
+
+    .add-user-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel-actions {
+        grid-column: 1 / -1;
+    }
+
+    .table-card {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+        min-width: 640px;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 12px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        padding-bottom: 4px;
+    }
+
+    .nav-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 12.5px;
+        padding: 8px 12px;
+    }
+
+    .sidebar-footer {
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .content-body {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .header-action-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .add-user-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .section-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+
+    .sec-tab {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .add-user-panel {
+        padding: 14px;
+    }
+
+    .add-user-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-actions {
+        flex-direction: column;
+    }
+
+    .save-user-btn,
+    .cancel-user-btn {
+        width: 100%;
+    }
+
+    .table-card {
+        padding: 14px 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+        min-width: 580px;
+    }
+}

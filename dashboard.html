@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Medication Registry - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication<br>Registry
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">Home</a>
+                <a href="patient-search.html" class="nav-item">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="previous-dispensing.html" class="nav-item">Dispensing Log</a>
+                <a href="manage-medications.html" class="nav-item">Medications</a>
+                <a href="manage-health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link" id="signOutBtn">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+<main class="main-wrapper">
+    
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-text-group">
+            <div class="user-info">
+                Welcome, Dispensing Staff
+            </div>
+            <div class="facility-info">
+                Facility: Health Center (B) - Monday, October 20, 2026
+            </div>
+        </div>
+        <button class="dispense-btn" id="dispenseMedBtn">+ Record new dispensing</button>
+    </header>
+
+    <!-- Main Content Body -->
+    <div class="content-body">
+        
+        <!-- Patient Search Box -->
+        <section class="search-section">
+            <h2>Patient Search</h2>
+            <form id="searchForm" class="search-bar-box">
+                <input type="text" id="patientIdInput" placeholder="Enter ID number" required autocomplete="off">
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+        </section>
+
+
+
+                <!-- Statistics Cards -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-title">Dispensing operations today</span>
+                        <span class="stat-number">42</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">New patients this week</span>
+                        <span class="stat-number">17</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Items dispensed this month</span>
+                        <span class="stat-number">128</span>
+                    </div>
+                    <div class="stat-card alert-stat">
+                        <span class="stat-title">Duplicate dispensing alerts</span>
+                        <span class="stat-number">3</span>
+                    </div>
+                </section>
+
+                <!-- Dashboard Columns (Table & Duplicate Alerts Card) -->
+                <div class="dashboard-columns">
+                    
+                    <!-- Left: Table Section -->
+                    <section class="table-card">
+                        <h3>Latest dispensing operations</h3>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Medication</th>
+                                    <th>Qty</th>
+                                    <th>Facility</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mohammed Ahmed </td>
+                                    <td>Amoxicillin 500mg</td>
+                                    <td>21 capsules</td>
+                                    <td>Health Center (B)</td>
+                                    <td>2026-10-20</td>
+                                </tr>
+                                <tr>
+                                    <td>Amna Khaled</td>
+                                    <td>Metformin 850mg</td>
+                                    <td>60 tablets</td>
+                                    <td>Govt. Hospital (A)</td>
+                                    <td>2026-10-20</td>
+                                </tr>
+                                <tr>
+                                    <td>Yousef Saeed</td>
+                                    <td>Salbutamol inhaler</td>
+                                    <td>1 pack</td>
+                                    <td>Clinic (C)</td>
+                                    <td>2026-10-19</td>
+                                </tr>
+                                <tr>
+                                    <td>Layla Mahmoud</td>
+                                    <td>Amlodipine 5mg</td>
+                                    <td>30 tablets</td>
+                                    <td>Health Center (B)</td>
+                                    <td>2026-10-19</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                       
+                     <p class="demo-note"> Demo data</p>
+                    </section>
+
+                    <!-- Right: Duplicate Alerts Card -->
+                    <section class="alerts-card">
+                        <h3>Duplicate dispensing alerts</h3>
+                        
+                        <div class="alert-list">
+                            <div class="alert-item">
+                                <strong>Mohammed Ahmed</strong> received Amoxicillin from Govt. Hospital (A) 3 days ago.
+                            </div>
+                            <div class="alert-item">
+                                <strong>Amna Khaled</strong> received Metformin from Clinic (C) 5 days ago.
+                            </div>
+                        </div>
+
+                        <a href="notifications.html" class="view-all-link">View all alerts</a>                           </section>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
