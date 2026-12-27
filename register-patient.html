@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register New Patient - Gaza Unified Medication Registry</title>
+    <link rel="stylesheet" href="register-patient.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                Unified Medication Registry
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">Home</a>
+                <a href="patient-search.html" class="nav-item active">Patient Search</a>
+                <a href="record-dispensing.html" class="nav-item">Record Dispensing</a>
+                <a href="dispensing-log.html" class="nav-item">Dispensing Log</a>
+                <a href="medications.html" class="nav-item">Medications</a>
+                <a href="health-centers.html" class="nav-item">Health Centers</a>
+                <a href="notifications.html" class="nav-item">Notifications</a>
+                <a href="reports.html" class="nav-item">Reports</a>
+                <a href="admin-permissions.html" class="nav-item">Administration & Permissions</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-item logout-link">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-wrapper">
+            <div class="content-body">
+
+                <!-- Top Back Link -->
+                <div class="top-nav-bar">
+                    <a href="patient-search.html" class="back-link">
+                        <span class="back-arrow">&larr;</span> Patient search
+                    </a>
+                </div>
+
+                <!-- Page Header Title -->
+                <header class="page-header">
+                    <h1>Register New Patient</h1>
+                </header>
+
+                <form id="registerPatientForm">
+                    <!-- Form Card  -->
+                    <section class="form-card">
+                        <h2 class="card-title">Patient data</h2>
+                        
+                        <!-- Row 1: ID number, Full name -->
+                        <div class="form-row row-1-2">
+                            <div class="form-field">
+                                <label for="idNumber">ID number</label>
+                                <input type="text" id="idNumber" placeholder="e.g. 903652190" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="fullName">Full name</label>
+                                <input type="text" id="fullName" placeholder="Enter patient full name" required>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Date of birth, Gender, Mobile number -->
+                        <div class="form-row row-3">
+                            <div class="form-field">
+                                <label for="birthDate">Date of birth</label>
+                                <input type="text" id="birthDate" placeholder="YYYY-MM-DD" required>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="gender">Gender</label>
+                                <select id="gender" required>
+                                    <option value="Male" selected>Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="mobile">Mobile number</label>
+                                <input type="text" id="mobile" placeholder="059-XXXXXXX" required>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Governorate, Registering facility -->
+                        <div class="form-row row-2">
+                            <div class="form-field">
+                                <label for="governorate">Governorate</label>
+                                <select id="governorate" required>
+                                    <option value="Governorate" selected>Governorate</option>
+                                    <option value="North Gaza">North Gaza</option>
+                                    <option value="Gaza">Gaza</option>
+                                    <option value="Deir Al-Balah">Deir Al-Balah</option>
+                                    <option value="Khan Younis">Khan Younis</option>
+                                    <option value="Rafah">Rafah</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="registeringFacility">Registering facility</label>
+                                <input type="text" id="registeringFacility" value="Health Center (B)" placeholder="Health Center (B)" required>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Notes (optional) -->
+                        <div class="form-row row-full">
+                            <div class="form-field">
+                                <label for="notes">Notes (optional)</label>
+                                <textarea id="notes" rows="3"></textarea>
+                            </div>
+                        </div>
+
+                    </section> 
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+    <button type="submit" class="save-btn">Save patient</button>
+    <button type="button" id="cancelBtn" class="cancel-btn">Cancel</button>
+</div>
+                </form>
+
+            </div>
+        </main>
+    </div>
+    <script src="register-patient.js"></script>
+
+</body>
+</html>
